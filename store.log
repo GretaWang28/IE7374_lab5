@@ -1,0 +1,32 @@
+2026-03-27 15:35:13,136 - root - DEBUG - Store app started — loading product catalog
+2026-03-27 15:35:13,136 - root - INFO - Online store is open and ready for customers
+2026-03-27 15:35:13,136 - root - WARNING - Discount coupon SAVE20 is about to expire
+2026-03-27 15:35:13,136 - root - ERROR - Failed to load payment gateway — service timeout
+2026-03-27 15:35:13,136 - root - CRITICAL - Database is down — store cannot process orders
+2026-03-27 15:35:13,136 - inventory - DEBUG - Scanning inventory for product P001 (Laptop)
+2026-03-27 15:35:13,136 - inventory - INFO - Inventory check complete — 5 Laptops, 2 Headphones, 0 Mice in stock
+2026-03-27 15:35:13,136 - orders - DEBUG - Processing order #1042 for customer Alice
+2026-03-27 15:35:13,137 - orders - INFO - Order #1042 confirmed — Alice purchased 1x Laptop for $999.99
+2026-03-27 15:35:13,137 - root - ERROR - Failed to apply discount — discount rate cannot be zero
+Traceback (most recent call last):
+  File "/Users/gretawang/Documents/NEU/Spring 2026/IE7374/lab/lab5/onlinestore_logging.py", line 49, in <module>
+    final_price = 999.99 / discount_rate
+                  ~~~~~~~^~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+2026-03-27 15:35:13,139 - root - ERROR - Product lookup failed — product ID 'P999' does not exist
+Traceback (most recent call last):
+  File "/Users/gretawang/Documents/NEU/Spring 2026/IE7374/lab/lab5/onlinestore_logging.py", line 57, in <module>
+    item = products["P999"]
+           ~~~~~~~~^^^^^^^^
+KeyError: 'P999'
+2026-03-27 15:35:13,140 - root - WARNING - Low stock alert: Only 1 Headphone left
+2026-03-27 15:35:13,140 - root - ERROR - Order #1055 failed — insufficient funds
+2026-03-27 15:35:13,140 - checkout - DEBUG - Checkout started for customer Bob
+2026-03-27 15:35:13,140 - checkout - INFO - Bob purchased 1x Headphones for $49.99
+2026-03-27 15:35:13,140 - checkout - WARNING - Bob's account balance is low after purchase: $5.00 remaining
+2026-03-27 15:35:13,140 - checkout - ERROR - Checkout error — invalid payment amount entered
+Traceback (most recent call last):
+  File "/Users/gretawang/Documents/NEU/Spring 2026/IE7374/lab/lab5/onlinestore_logging.py", line 89, in <module>
+    payment = int("invalid_amount")
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'invalid_amount'
